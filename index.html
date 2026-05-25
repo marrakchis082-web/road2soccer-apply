@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Road2Soccer, Make the Move.</title>
+<meta name="description" content="Apply to join Road2Soccer and get placed in a US university with the right athletic scholarship." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --navy-950: #060d18;
+    --navy-900: #0a1626;
+    --navy-850: #0d1c30;
+    --navy-800: #122439;
+    --navy-700: #1b3047;
+    --line: rgba(245, 245, 240, 0.10);
+    --line-strong: rgba(245, 245, 240, 0.22);
+    --ink: #f5f5f0;
+    --ink-dim: rgba(245, 245, 240, 0.62);
+    --ink-faint: rgba(245, 245, 240, 0.40);
+    --accent: #A8112B;
+    --accent-deep: #7a0c1e;
+    --accent-glow: rgba(168, 17, 43, 0.35);
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--navy-900);
+    color: var(--ink);
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: var(--ink); }
+
+  .mono { font-family: 'Geist Mono', ui-monospace, monospace; letter-spacing: 0.02em; }
+
+  /* Top nav */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 32px;
+    transition: backdrop-filter 0.3s, background 0.3s, border-color 0.3s;
+    border-bottom: 1px solid transparent;
+  }
+  .topbar.scrolled {
+    background: rgba(10, 22, 38, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--ink);
+  }
+  .brand-logo {
+    width: 56px; height: 56px;
+    object-fit: contain;
+    display: block;
+    filter: brightness(0) invert(1);
+  }
+  .brand-word {
+    font-weight: 700; font-size: 14px; letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .brand-word .slash { color: var(--accent); margin: 0 1px; font-weight: 800; }
+  .topbar-contact {
+    font-size: 12px; color: var(--ink-dim);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .topbar-contact:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 140px 32px 64px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(120% 80% at 20% 30%, #142a44 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+  }
+  .hero-vignette {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(6,13,24,0.55) 0%, rgba(6,13,24,0.35) 40%, rgba(6,13,24,0.85) 100%),
+      linear-gradient(90deg, rgba(6,13,24,0.65) 0%, rgba(6,13,24,0.0) 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(245,245,240,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,245,240,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(80% 60% at 50% 40%, black 0%, transparent 80%);
+    -webkit-mask-image: radial-gradient(80% 60% at 50% 40%, black 0%, transparent 80%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1280px; width: 100%; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-meta {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    font-size: 12px; color: var(--ink-dim);
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-line { flex: 0 0 36px; height: 1px; background: var(--accent); }
+  .hero-headline {
+    font-size: clamp(56px, 10vw, 144px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+    margin: 0 0 28px;
+    text-wrap: balance;
+  }
+  .hero-headline .period { color: var(--accent); }
+  .hero-sub {
+    font-size: clamp(17px, 1.6vw, 22px);
+    color: var(--ink-dim);
+    max-width: 560px;
+    margin: 0 auto 44px;
+    line-height: 1.45;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+  .hero-cta-row { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    appearance: none; border: 0; cursor: pointer;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    letter-spacing: 0.01em;
+    padding: 18px 28px;
+    border-radius: var(--radius);
+    display: inline-flex; align-items: center; gap: 12px;
+    transition: transform 0.15s ease, background 0.15s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+    box-shadow: 0 0 0 0 var(--accent-glow);
+    text-decoration: none;
+  }
+  .btn-primary:hover {
+    background: #b8132f;
+    box-shadow: 0 12px 40px -10px var(--accent-glow);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  /* Application section */
+  .application {
+    padding: 56px 32px 80px;
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .application-inner {
+    max-width: 760px; margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.22em; color: var(--accent);
+    margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; width: 28px; height: 1px; background: var(--accent);
+  }
+  .section-heading {
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+    margin: 0 0 20px;
+  }
+  .section-sub {
+    font-size: 18px; color: var(--ink-dim); max-width: 520px;
+    margin: 0 0 64px; line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* Form */
+  .form-group { margin-bottom: 64px; }
+  .form-group-header {
+    display: flex; align-items: baseline; gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  }
+  .form-group-num { font-size: 12px; color: var(--accent); }
+  .form-group-title {
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--ink);
+  }
+
+  .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field-full { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; position: relative; }
+  .field-label {
+    font-size: 13px; color: var(--ink); font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .field-label .req { color: var(--accent); font-size: 11px; }
+  .field-label .opt { color: var(--ink-faint); font-size: 11px; font-weight: 400; }
+  .field-help { font-size: 13px; color: var(--ink-faint); margin-top: 2px; line-height: 1.45; }
+  .field-error {
+    font-size: 12px; color: #ff6b7a; margin-top: 4px;
+    display: flex; align-items: center; gap: 6px;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-2px); } to { opacity: 1; transform: translateY(0); } }
+
+  .input, .select, .textarea {
+    appearance: none; -webkit-appearance: none;
+    width: 100%;
+    background: rgba(245,245,240,0.03);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: inherit; font-size: 15px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    outline: none;
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--ink-faint); }
+  .input:hover, .select:hover, .textarea:hover { border-color: var(--line-strong); }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--accent);
+    background: rgba(245,245,240,0.05);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  .input.invalid, .select.invalid, .textarea.invalid { border-color: #ff6b7a; }
+  .input.valid { border-color: rgba(76, 175, 102, 0.5); }
+
+  .textarea { min-height: 140px; resize: vertical; line-height: 1.5; font-family: inherit; }
+
+  .select {
+    padding-right: 44px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3e%3cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23f5f5f0' stroke-opacity='0.6' stroke-width='1.5' stroke-linecap='round'/%3e%3c/svg%3e");
+    background-repeat: no-repeat; background-position: right 16px center;
+    cursor: pointer;
+  }
+  .select option { background: var(--navy-800); color: var(--ink); }
+
+  /* Phone */
+  .phone-row { display: grid; grid-template-columns: 130px 1fr; gap: 8px; }
+
+  /* File upload */
+  .file-drop {
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: rgba(245,245,240,0.015);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .file-drop:hover, .file-drop.drag {
+    border-color: var(--accent);
+    background: rgba(168,17,43,0.06);
+  }
+  .file-drop-title { font-size: 14px; color: var(--ink); }
+  .file-drop-sub { font-size: 12px; color: var(--ink-faint); }
+  .file-drop input { display: none; }
+  .file-attached {
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(168,17,43,0.08);
+    border: 1px solid var(--accent-deep);
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+  }
+  .file-attached-meta { display: flex; align-items: center; gap: 12px; }
+  .file-attached button {
+    background: transparent; border: 0; color: var(--ink-dim);
+    cursor: pointer; font-size: 12px; padding: 4px 8px;
+    display: inline-flex; align-items: center;
+  }
+  .file-attached button:hover { color: var(--ink); }
+
+  /* Radio cards */
+  .radio-list { display: flex; flex-direction: column; gap: 10px; }
+  .radio-card {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    background: rgba(245,245,240,0.02);
+  }
+  .radio-card:hover { border-color: var(--line-strong); background: rgba(245,245,240,0.04); }
+  .radio-card input { display: none; }
+  .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    flex-shrink: 0; position: relative;
+    transition: border-color 0.15s;
+  }
+  .radio-card.checked { border-color: var(--accent); background: rgba(168,17,43,0.08); }
+  .radio-card.checked .radio-dot { border-color: var(--accent); }
+  .radio-card.checked .radio-dot::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent);
+  }
+  .radio-label { font-size: 15px; color: var(--ink); font-weight: 500; }
+
+  /* Submit */
+  .submit-wrap { padding-top: 16px; border-top: 1px solid var(--line); }
+  .submit-btn {
+    width: 100%;
+    appearance: none; border: 0; cursor: pointer;
+    background: var(--accent); color: var(--ink);
+    font-family: inherit; font-size: 16px; font-weight: 600;
+    padding: 22px 28px; border-radius: var(--radius);
+    transition: background 0.15s, transform 0.1s, box-shadow 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover:not(:disabled) {
+    background: #b8132f;
+    box-shadow: 0 16px 50px -12px var(--accent-glow);
+  }
+  .submit-btn:active:not(:disabled) { transform: translateY(1px); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Success state */
+  .success {
+    text-align: center; padding: 80px 20px;
+    animation: fadeIn 0.4s ease;
+  }
+  .success-icon {
+    width: 64px; height: 64px; margin: 0 auto 24px;
+    border-radius: 50%; background: rgba(168,17,43,0.12);
+    color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success h3 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .success p { font-size: 16px; color: var(--ink-dim); max-width: 420px; margin: 0 auto; }
+
+  /* Footer */
+  .footer { border-top: 1px solid var(--line); padding: 56px 32px 40px; }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 32px;
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 12px; }
+  .footer-tag { font-size: 12px; color: var(--ink-faint); max-width: 320px; margin: 0; }
+  .footer-links { display: flex; gap: 28px; font-size: 13px; }
+  .footer-links a {
+    color: var(--ink-dim); text-decoration: none;
+    transition: color 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .footer-links a:hover { color: var(--ink); }
+  .footer-copy {
+    margin-top: 48px; padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--ink-faint);
+    max-width: 1280px; margin-left: auto; margin-right: auto;
+    display: flex; justify-content: space-between; gap: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .topbar { padding: 16px 20px; padding-top: max(20px, env(safe-area-inset-top, 16px)); }
+    .brand-logo { width: 44px; height: 44px; }
+    .brand-word { font-size: 13px; }
+    .topbar-contact .email-text { font-size: 0; }
+    .topbar-contact .email-text::before { content: 'Contact'; font-size: 12px; }
+    .hero { padding: 120px 20px 56px; }
+    .hero-cta-row { flex-direction: column; align-items: stretch; }
+    .hero-cta-row .btn-primary { justify-content: center; }
+    .application { padding: 40px 20px 60px; }
+    .field-grid { grid-template-columns: 1fr; gap: 20px; }
+    .phone-row { grid-template-columns: 110px 1fr; }
+    .footer { padding: 40px 20px 32px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-copy { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <a href="#" class="brand" aria-label="Road2Soccer home">
+    <img src="assets/logo.png" alt="" class="brand-logo" />
+    <span class="brand-word">Road<span class="slash">2</span>Soccer</span>
+  </a>
+  <a href="mailto:contact@road2soccer.com" class="topbar-contact">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+    <span class="email-text">contact@road2soccer.com</span>
+  </a>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-meta mono">
+        <span class="hero-meta-line"></span>
+        <span>PLAYER APPLICATION</span>
+        <span style="opacity:0.35">·</span>
+        <span>NCAA · NAIA · NJCAA · PREP SCHOOL</span>
+      </div>
+      <h1 class="hero-headline">Make the<br/>Move<span class="period">.</span></h1>
+      <p class="hero-sub">
+        Fill out the application below so our staff can understand your profile.
+        If it's a fit, we'll reach out about placing you in a US university with the right athletic scholarship.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#apply" class="btn-primary" id="cta-start">
+          Start your application
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="application" id="apply">
+    <div class="application-inner">
+      <div class="section-label mono">YOUR APPLICATION</div>
+      <h2 class="section-heading">Tell us<br/>about yourself<span style="color: var(--accent)">.</span></h2>
+      <p class="section-sub">The more complete, the better we can match you with the right coach and program.</p>
+
+      <div id="form-mount">
+        <form id="app-form" novalidate>
+
+          <div class="form-group">
+            <div class="form-group-header">
+              <span class="form-group-num mono">01</span>
+              <span class="form-group-title">Personal info</span>
+            </div>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label class="field-label" for="f-fullName">Full name <span class="req">*</span></label>
+                <input id="f-fullName" name="fullName" class="input" type="text" autocomplete="name" placeholder="First and last name" />
+                <div class="field-error" data-error-for="fullName" hidden></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-email">Email <span class="req">*</span></label>
+                <input id="f-email" name="email" class="input" type="email" autocomplete="email" placeholder="you@example.com" />
+                <div class="field-error" data-error-for="email" hidden></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-age">Age <span class="req">*</span></label>
+                <input id="f-age" name="age" class="input" type="number" inputmode="numeric" min="14" max="30" placeholder="18" />
+                <div class="field-error" data-error-for="age" hidden></div>
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="f-phone">Phone number <span class="req">*</span></label>
+                <div class="phone-row">
+                  <select id="f-countryCode" name="countryCode" class="select" aria-label="Country code">
+                    <option value="">Code</option>
+                  </select>
+                  <input id="f-phone" name="phone" class="input" type="tel" autocomplete="tel" placeholder="Your phone number" />
+                </div>
+                <div class="field-error" data-error-for="phone" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-group-header">
+              <span class="form-group-num mono">02</span>
+              <span class="form-group-title">Football profile</span>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="f-club">Current club <span class="req">*</span></label>
+                <input id="f-club" name="club" class="input" type="text" placeholder="Club name and level" />
+                <div class="field-error" data-error-for="club" hidden></div>
+              </div>
+              <div class="field">
+                <label class="field-label" for="f-position">Position <span class="req">*</span></label>
+                <select id="f-position" name="position" class="select">
+                  <option value="">Select your position</option>
+                </select>
+                <div class="field-error" data-error-for="position" hidden></div>
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="f-grade">Grade level / current education year <span class="req">*</span></label>
+                <select id="f-grade" name="grade" class="select">
+                  <option value="">Select where you are in school</option>
+                </select>
+                <div class="field-error" data-error-for="grade" hidden></div>
+              </div>
+              <div class="field field-full">
+                <label class="field-label" for="f-video">Highlight video link <span class="req">*</span></label>
+                <input id="f-video" name="video" class="input" type="url" placeholder="YouTube, Veo, Hudl, Google Drive…" />
+                <div class="field-error" data-error-for="video" hidden></div>
+              </div>
+              <div class="field field-full">
+                <label class="field-label">Resume / CV <span class="opt">Optional</span></label>
+                <div id="file-zone">
+                  <label class="file-drop" id="file-drop">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <div class="file-drop-title">Drop your file or <span style="color: var(--accent)">browse</span></div>
+                    <div class="file-drop-sub mono">PDF, DOC, DOCX · 10MB max</div>
+                    <input id="f-resume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                  </label>
+                </div>
+                <div class="field-error" data-error-for="resume" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-group-header">
+              <span class="form-group-num mono">03</span>
+              <span class="form-group-title">Estimated contribution per year (USD)</span>
+            </div>
+            <p class="field-help" style="margin-top:-16px; margin-bottom:22px; max-width:540px;">
+              This helps coaches understand your situation and evaluate scholarship opportunities.
+            </p>
+            <div class="radio-list" role="radiogroup" aria-label="Contribution per year" id="contribution-list"></div>
+            <div class="field-error" data-error-for="contribution" style="margin-top:10px" hidden></div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-group-header">
+              <span class="form-group-num mono">04</span>
+              <span class="form-group-title">Anything else</span>
+            </div>
+            <div class="field field-full">
+              <label class="field-label" for="f-extra">Additional information <span class="opt">Optional</span></label>
+              <textarea id="f-extra" name="extra" class="textarea" placeholder="Awards, national team selections, languages spoken, anything we should know…"></textarea>
+            </div>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="submit-btn" id="submit-btn">
+              <span id="submit-label">Submit application</span>
+              <svg id="submit-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="" class="brand-logo" style="width:44px; height:44px;" />
+        <span class="brand-word">Road<span class="slash">2</span>Soccer</span>
+      </a>
+      <p class="footer-tag">A football agency placing talent in US universities.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/road2soccer" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a href="mailto:contact@road2soccer.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22 6 12 13 2 6"/></svg>
+        contact@road2soccer.com
+      </a>
+    </div>
+  </div>
+  <div class="footer-copy mono">
+    <span>© 2026 ROAD2SOCCER. ALL RIGHTS RESERVED.</span>
+  </div>
+</footer>
+
+<script>
+  // --- Static data ---
+  const COUNTRY_CODES = [
+    { code: '+213', flag: '🇩🇿', name: 'Algeria' },
+    { code: '+54',  flag: '🇦🇷', name: 'Argentina' },
+    { code: '+61',  flag: '🇦🇺', name: 'Australia' },
+    { code: '+43',  flag: '🇦🇹', name: 'Austria' },
+    { code: '+32',  flag: '🇧🇪', name: 'Belgium' },
+    { code: '+55',  flag: '🇧🇷', name: 'Brazil' },
+    { code: '+237', flag: '🇨🇲', name: 'Cameroon' },
+    { code: '+1',   flag: '🇨🇦', name: 'Canada' },
+    { code: '+57',  flag: '🇨🇴', name: 'Colombia' },
+    { code: '+225', flag: '🇨🇮', name: "Côte d'Ivoire" },
+    { code: '+20',  flag: '🇪🇬', name: 'Egypt' },
+    { code: '+33',  flag: '🇫🇷', name: 'France' },
+    { code: '+49',  flag: '🇩🇪', name: 'Germany' },
+    { code: '+233', flag: '🇬🇭', name: 'Ghana' },
+    { code: '+39',  flag: '🇮🇹', name: 'Italy' },
+    { code: '+81',  flag: '🇯🇵', name: 'Japan' },
+    { code: '+52',  flag: '🇲🇽', name: 'Mexico' },
+    { code: '+212', flag: '🇲🇦', name: 'Morocco' },
+    { code: '+31',  flag: '🇳🇱', name: 'Netherlands' },
+    { code: '+234', flag: '🇳🇬', name: 'Nigeria' },
+    { code: '+351', flag: '🇵🇹', name: 'Portugal' },
+    { code: '+221', flag: '🇸🇳', name: 'Senegal' },
+    { code: '+27',  flag: '🇿🇦', name: 'South Africa' },
+    { code: '+82',  flag: '🇰🇷', name: 'South Korea' },
+    { code: '+34',  flag: '🇪🇸', name: 'Spain' },
+    { code: '+41',  flag: '🇨🇭', name: 'Switzerland' },
+    { code: '+216', flag: '🇹🇳', name: 'Tunisia' },
+    { code: '+44',  flag: '🇬🇧', name: 'United Kingdom' },
+    { code: '+1',   flag: '🇺🇸', name: 'United States' },
+    { code: '',     flag: '🌐', name: 'Other' },
+  ];
+  const POSITIONS = ['Goalkeeper','Center-Back','Full-Back','Defensive Midfielder','Central Midfielder','Attacking Midfielder','Winger','Striker'];
+  const GRADES = ['High School Sophomore','High School Junior','High School Senior','Gap Year','University year 1','University year 2','University year 3','University year 4','Other'];
+  const CONTRIBUTIONS = ['I would need a full scholarship','$0 to $7,000 per year','$7,000 to $15,000 per year','$15,000 to $25,000 per year'];
+
+  // --- Populate selects + radios ---
+  const cc = document.getElementById('f-countryCode');
+  COUNTRY_CODES.forEach((c) => {
+    const o = document.createElement('option');
+    o.value = c.code; o.textContent = `${c.flag} ${c.code || c.name}`;
+    cc.appendChild(o);
+  });
+  const pos = document.getElementById('f-position');
+  POSITIONS.forEach((p) => { const o = document.createElement('option'); o.value = p; o.textContent = p; pos.appendChild(o); });
+  const grd = document.getElementById('f-grade');
+  GRADES.forEach((g) => { const o = document.createElement('option'); o.value = g; o.textContent = g; grd.appendChild(o); });
+
+  const contribList = document.getElementById('contribution-list');
+  let selectedContribution = '';
+  CONTRIBUTIONS.forEach((opt) => {
+    const label = document.createElement('label');
+    label.className = 'radio-card';
+    label.innerHTML = `<span class="radio-dot"></span><input type="radio" name="contribution" value="${opt}" /><span class="radio-label">${opt}</span>`;
+    label.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      selectedContribution = opt;
+      [...contribList.children].forEach((c) => c.classList.remove('checked'));
+      label.classList.add('checked');
+      label.querySelector('input').checked = true;
+      clearError('contribution');
+    });
+    contribList.appendChild(label);
+  });
+
+  // --- Top bar scroll effect ---
+  const topbar = document.getElementById('topbar');
+  const onScroll = () => topbar.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // --- Smooth scroll for CTA ---
+  document.getElementById('cta-start').addEventListener('click', (ev) => {
+    ev.preventDefault();
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // --- File upload (drag/drop + browse + remove) ---
+  let resumeFile = null;
+  const fileZone = document.getElementById('file-zone');
+  const fileInput = document.getElementById('f-resume');
+  const fileDrop = document.getElementById('file-drop');
+
+  fileInput.addEventListener('change', (e) => handleFile(e.target.files && e.target.files[0]));
+  fileDrop.addEventListener('dragover', (e) => { e.preventDefault(); fileDrop.classList.add('drag'); });
+  fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('drag'));
+  fileDrop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileDrop.classList.remove('drag');
+    handleFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+
+  function handleFile(file) {
+    if (!file) { resumeFile = null; renderFile(); return; }
+    if (file.size > 10 * 1024 * 1024) {
+      showError('resume', 'File is over 10MB.');
+      return;
+    }
+    clearError('resume');
+    resumeFile = file;
+    renderFile();
+  }
+
+  function renderFile() {
+    if (!resumeFile) {
+      fileZone.innerHTML = `
+        <label class="file-drop" id="file-drop">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="file-drop-title">Drop your file or <span style="color: var(--accent)">browse</span></div>
+          <div class="file-drop-sub mono">PDF, DOC, DOCX · 10MB max</div>
+          <input id="f-resume" name="resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        </label>`;
+      const newDrop = document.getElementById('file-drop');
+      const newInput = document.getElementById('f-resume');
+      newInput.addEventListener('change', (e) => handleFile(e.target.files && e.target.files[0]));
+      newDrop.addEventListener('dragover', (e) => { e.preventDefault(); newDrop.classList.add('drag'); });
+      newDrop.addEventListener('dragleave', () => newDrop.classList.remove('drag'));
+      newDrop.addEventListener('drop', (e) => {
+        e.preventDefault(); newDrop.classList.remove('drag');
+        handleFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+      });
+      return;
+    }
+    const sizeMB = (resumeFile.size / 1024 / 1024).toFixed(2);
+    fileZone.innerHTML = `
+      <div class="file-attached">
+        <div class="file-attached-meta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>${escapeHtml(resumeFile.name)}</span>
+          <span class="mono" style="color: var(--ink-faint)">${sizeMB} MB</span>
+        </div>
+        <button type="button" id="file-remove" aria-label="Remove file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>`;
+    document.getElementById('file-remove').addEventListener('click', () => handleFile(null));
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  // --- Validation ---
+  function validate(name, value) {
+    switch (name) {
+      case 'fullName':
+        if (!value.trim()) return 'Please enter your full name.';
+        if (value.trim().length < 2) return 'Name looks too short.';
+        return '';
+      case 'email':
+        if (!value.trim()) return 'Email is required.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return 'That email does not look right.';
+        return '';
+      case 'phone':
+        if (!value.trim()) return 'Phone number is required.';
+        if (!/^[0-9\s\-()]{6,}$/.test(value.trim())) return 'Please enter a valid phone number.';
+        return '';
+      case 'age': {
+        if (!value) return 'Age is required.';
+        const n = parseInt(value, 10);
+        if (Number.isNaN(n) || n < 14 || n > 30) return 'Age must be between 14 and 30.';
+        return '';
+      }
+      case 'club':
+        if (!value.trim()) return 'Please enter your current club.';
+        return '';
+      case 'position':
+        if (!value) return 'Please choose your position.';
+        return '';
+      case 'grade':
+        if (!value) return 'Please choose your current education year.';
+        return '';
+      case 'video':
+        if (!value.trim()) return 'A highlight video link is required.';
+        try {
+          const u = new URL(value.trim().startsWith('http') ? value.trim() : 'https://' + value.trim());
+          if (!u.hostname.includes('.')) return 'That URL looks incomplete.';
+        } catch { return 'Please enter a valid URL.'; }
+        return '';
+      case 'contribution':
+        if (!value) return 'Please pick one option.';
+        return '';
+      default: return '';
+    }
+  }
+
+  function showError(name, msg) {
+    const el = document.querySelector(`[data-error-for="${name}"]`);
+    if (!el) return;
+    el.innerHTML = `
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>${escapeHtml(msg)}</span>`;
+    el.hidden = false;
+    const input = document.getElementById('f-' + name);
+    if (input) { input.classList.remove('valid'); input.classList.add('invalid'); }
+  }
+
+  function clearError(name) {
+    const el = document.querySelector(`[data-error-for="${name}"]`);
+    if (el) { el.hidden = true; el.innerHTML = ''; }
+    const input = document.getElementById('f-' + name);
+    if (input) input.classList.remove('invalid');
+  }
+
+  function markValidIfFilled(name, value) {
+    const input = document.getElementById('f-' + name);
+    if (!input) return;
+    if (value && !validate(name, value)) input.classList.add('valid');
+    else input.classList.remove('valid');
+  }
+
+  const touched = {};
+  const fieldNames = ['fullName','email','phone','age','club','position','grade','video'];
+  fieldNames.forEach((name) => {
+    const el = document.getElementById('f-' + name);
+    if (!el) return;
+    el.addEventListener('blur', () => {
+      touched[name] = true;
+      const msg = validate(name, el.value);
+      if (msg) showError(name, msg); else { clearError(name); markValidIfFilled(name, el.value); }
+    });
+    el.addEventListener('input', () => {
+      if (touched[name]) {
+        const msg = validate(name, el.value);
+        if (msg) showError(name, msg); else { clearError(name); markValidIfFilled(name, el.value); }
+      }
+    });
+  });
+
+  // --- Submit ---
+  const form = document.getElementById('app-form');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = document.getElementById('submit-label');
+  const submitArrow = document.getElementById('submit-arrow');
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    let firstBad = null;
+    fieldNames.forEach((name) => {
+      const el = document.getElementById('f-' + name);
+      touched[name] = true;
+      const msg = validate(name, el.value);
+      if (msg) { showError(name, msg); if (!firstBad) firstBad = el; }
+      else { clearError(name); markValidIfFilled(name, el.value); }
+    });
+    const contribMsg = validate('contribution', selectedContribution);
+    if (contribMsg) {
+      showError('contribution', contribMsg);
+      if (!firstBad) firstBad = document.getElementById('contribution-list');
+    } else { clearError('contribution'); }
+
+    if (firstBad) { firstBad.focus({ preventScroll: false }); firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = 'Sending…';
+    submitArrow.style.display = 'none';
+
+    // TODO: integrate with /api/applications. For now, simulate submission.
+    await new Promise((r) => setTimeout(r, 900));
+
+    document.getElementById('form-mount').innerHTML = `
+      <div class="success">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3>Application received.</h3>
+        <p>Thanks for applying. If your profile is a fit, our staff will be in touch.</p>
+      </div>`;
+    document.getElementById('apply').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+</script>
+
+</body>
+</html>
